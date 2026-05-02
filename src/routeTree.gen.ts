@@ -15,6 +15,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard.index'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as DashboardVehiclesRouteImport } from './routes/dashboard.vehicles'
+import { Route as DashboardProfileRouteImport } from './routes/dashboard.profile'
 import { Route as DashboardParkRouteImport } from './routes/dashboard.park'
 import { Route as DashboardHistoryRouteImport } from './routes/dashboard.history'
 import { Route as DashboardFeedbackRouteImport } from './routes/dashboard.feedback'
@@ -52,6 +53,11 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
 const DashboardVehiclesRoute = DashboardVehiclesRouteImport.update({
   id: '/dashboard/vehicles',
   path: '/dashboard/vehicles',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardProfileRoute = DashboardProfileRouteImport.update({
+  id: '/dashboard/profile',
+  path: '/dashboard/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardParkRoute = DashboardParkRouteImport.update({
@@ -107,6 +113,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/feedback': typeof DashboardFeedbackRoute
   '/dashboard/history': typeof DashboardHistoryRoute
   '/dashboard/park': typeof DashboardParkRoute
+  '/dashboard/profile': typeof DashboardProfileRoute
   '/dashboard/vehicles': typeof DashboardVehiclesRoute
   '/admin/': typeof AdminIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
@@ -123,6 +130,7 @@ export interface FileRoutesByTo {
   '/dashboard/feedback': typeof DashboardFeedbackRoute
   '/dashboard/history': typeof DashboardHistoryRoute
   '/dashboard/park': typeof DashboardParkRoute
+  '/dashboard/profile': typeof DashboardProfileRoute
   '/dashboard/vehicles': typeof DashboardVehiclesRoute
   '/admin': typeof AdminIndexRoute
   '/dashboard': typeof DashboardIndexRoute
@@ -140,6 +148,7 @@ export interface FileRoutesById {
   '/dashboard/feedback': typeof DashboardFeedbackRoute
   '/dashboard/history': typeof DashboardHistoryRoute
   '/dashboard/park': typeof DashboardParkRoute
+  '/dashboard/profile': typeof DashboardProfileRoute
   '/dashboard/vehicles': typeof DashboardVehiclesRoute
   '/admin/': typeof AdminIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
@@ -158,6 +167,7 @@ export interface FileRouteTypes {
     | '/dashboard/feedback'
     | '/dashboard/history'
     | '/dashboard/park'
+    | '/dashboard/profile'
     | '/dashboard/vehicles'
     | '/admin/'
     | '/dashboard/'
@@ -174,6 +184,7 @@ export interface FileRouteTypes {
     | '/dashboard/feedback'
     | '/dashboard/history'
     | '/dashboard/park'
+    | '/dashboard/profile'
     | '/dashboard/vehicles'
     | '/admin'
     | '/dashboard'
@@ -190,6 +201,7 @@ export interface FileRouteTypes {
     | '/dashboard/feedback'
     | '/dashboard/history'
     | '/dashboard/park'
+    | '/dashboard/profile'
     | '/dashboard/vehicles'
     | '/admin/'
     | '/dashboard/'
@@ -207,6 +219,7 @@ export interface RootRouteChildren {
   DashboardFeedbackRoute: typeof DashboardFeedbackRoute
   DashboardHistoryRoute: typeof DashboardHistoryRoute
   DashboardParkRoute: typeof DashboardParkRoute
+  DashboardProfileRoute: typeof DashboardProfileRoute
   DashboardVehiclesRoute: typeof DashboardVehiclesRoute
   AdminIndexRoute: typeof AdminIndexRoute
   DashboardIndexRoute: typeof DashboardIndexRoute
@@ -254,6 +267,13 @@ declare module '@tanstack/react-router' {
       path: '/dashboard/vehicles'
       fullPath: '/dashboard/vehicles'
       preLoaderRoute: typeof DashboardVehiclesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/profile': {
+      id: '/dashboard/profile'
+      path: '/dashboard/profile'
+      fullPath: '/dashboard/profile'
+      preLoaderRoute: typeof DashboardProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard/park': {
@@ -327,6 +347,7 @@ const rootRouteChildren: RootRouteChildren = {
   DashboardFeedbackRoute: DashboardFeedbackRoute,
   DashboardHistoryRoute: DashboardHistoryRoute,
   DashboardParkRoute: DashboardParkRoute,
+  DashboardProfileRoute: DashboardProfileRoute,
   DashboardVehiclesRoute: DashboardVehiclesRoute,
   AdminIndexRoute: AdminIndexRoute,
   DashboardIndexRoute: DashboardIndexRoute,

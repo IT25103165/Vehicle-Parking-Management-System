@@ -14,11 +14,11 @@ function Index() {
   return (
     <div className="min-h-screen">
       <header className="max-w-7xl mx-auto px-6 py-6 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <div className="h-10 w-10 rounded-2xl gradient-primary flex items-center justify-center shadow-glow">
+        <div className="flex items-center gap-3">
+          <div className="h-10 w-10 rounded-xl gradient-primary flex items-center justify-center shadow-glow">
             <ParkingCircle className="h-5 w-5 text-primary-foreground" />
           </div>
-          <span className="font-bold text-xl">ParkPass</span>
+          <span className="font-black text-2xl tracking-tighter text-white uppercase">ParkPass</span>
         </div>
         <nav className="flex items-center gap-2">
           {user ? (
@@ -37,9 +37,9 @@ function Index() {
           <Sparkles className="h-3.5 w-3.5 text-primary" />
           Smart parking, beautifully simple
         </div>
-        <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.05]">
-          Park smarter.<br />
-          <span className="gradient-text">Manage effortlessly.</span>
+        <h1 className="text-6xl sm:text-7xl lg:text-8xl font-black tracking-tighter leading-[0.95] text-white">
+          PARK SMARTER.<br />
+          <span className="gradient-text uppercase">MANAGE FAST.</span>
         </h1>
         <p className="mt-6 text-lg text-muted-foreground max-w-2xl mx-auto">
           A modern parking management platform for customers and operators. Track vehicles, reserve slots, and bill in seconds — all from a single, elegant dashboard.
@@ -63,12 +63,12 @@ function Index() {
           { icon: BarChart3, title: "Operator analytics", desc: "Admins get insights across users, vehicles, and slots." },
           { icon: Sparkles, title: "Beautiful by design", desc: "Glassmorphic UI with smooth motion and clean typography." },
         ].map((f) => (
-          <div key={f.title} className="glass-card p-6 hover:-translate-y-1 transition-transform">
-            <div className="h-11 w-11 rounded-xl gradient-primary flex items-center justify-center shadow-glow mb-4">
-              <f.icon className="h-5 w-5 text-primary-foreground" />
+          <div key={f.title} className="bg-black/40 border border-white/5 p-8 rounded-2xl hover:bg-black/60 transition-all group">
+            <div className="h-12 w-12 rounded-xl gradient-primary flex items-center justify-center shadow-glow mb-6 group-hover:scale-110 transition-transform">
+              <f.icon className="h-6 w-6 text-primary-foreground" />
             </div>
-            <h3 className="font-semibold text-lg">{f.title}</h3>
-            <p className="text-sm text-muted-foreground mt-1">{f.desc}</p>
+            <h3 className="font-black text-xl text-white uppercase tracking-tight">{f.title}</h3>
+            <p className="text-sm text-muted-foreground mt-2 leading-relaxed">{f.desc}</p>
           </div>
         ))}
       </section>

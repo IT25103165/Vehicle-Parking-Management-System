@@ -2,12 +2,11 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { useAuth } from "@/lib/auth";
-import { usersApi, type Role } from "@/lib/api";
+import { usersApi } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { ParkingCircle } from "lucide-react";
+import { ParkingCircle, User, Mail, Lock, ArrowRight, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/register")({
@@ -15,71 +14,103 @@ export const Route = createFileRoute("/register")({
 });
 
 function RegisterPage() {
-  const { login } = useAuth();
+  const { login, user } = useAuth();
   const navigate = useNavigate();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [role, setRole] = useState<Role>("CUSTOMER");
+
+  if (user) {
+    navigate({ to: user.role === "ADMIN" ? "/admin" : "/dashboard" });
+  }
 
   const m = useMutation({
-    mutationFn: () => usersApi.register({ name, email, password, role }),
+    mutationFn: () => usersApi.register({ name, email, password, role: "CUSTOMER" }),
     onSuccess: (u) => {
       login(u);
-      toast.success(`Account created. Welcome, ${u.name}!`);
-      navigate({ to: u.role === "ADMIN" ? "/admin" : "/dashboard" });
+      toast.success(`Account commissioned. Welcome, ${u.name}!`);
+      navigate({ to: "/dashboard" });
     },
     onError: (e: Error) => toast.error(e.message || "Registration failed"),
   });
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-6">
-      <div className="w-full max-w-md">
-        <Link to="/" className="flex items-center justify-center gap-2 mb-8">
-          <div className="h-11 w-11 rounded-2xl gradient-primary flex items-center justify-center shadow-glow">
-            <ParkingCircle className="h-5 w-5 text-primary-foreground" />
+    <div className="min-h-screen flex items-center justify-center p-6 bg-gradient-hero">
+      <div className="w-full max-w-md animate-in fade-in zoom-in duration-500">
+        <Link to="/" className="flex items-center justify-center gap-3 mb-10 group">
+          <div className="h-14 w-14 rounded-2xl gradient-primary flex items-center justify-center shadow-glow transition-transform group-hover:scale-110 duration-300 border border-white/20">
+            <ParkingCircle className="h-7 w-7 text-white" />
           </div>
-          <span className="font-bold text-2xl">ParkPass</span>
+          <span className="font-black text-3xl text-white tracking-tighter uppercase">ParkPass</span>
         </Link>
 
-        <div className="glass-card p-8">
-          <h1 className="text-2xl font-bold">Create your account</h1>
-          <p className="text-sm text-muted-foreground mt-1">Start parking smarter today.</p>
+        <div className="glass-card p-10 relative overflow-hidden">
+          <div className="absolute top-0 left-0 w-full h-1 gradient-primary"></div>
+          <h1 className="text-3xl font-black text-white tracking-tight text-center">New Identity</h1>
+          <p className="text-sm text-muted-foreground mt-2 text-center">Register your credentials to the global parking database.</p>
 
           <form
-            className="mt-6 space-y-4"
+            className="mt-10 space-y-5"
             onSubmit={(e) => { e.preventDefault(); m.mutate(); }}
           >
             <div className="space-y-2">
-              <Label htmlFor="name">Full name</Label>
-              <Input id="name" required value={name} onChange={(e) => setName(e.target.value)} placeholder="Jane Doe" />
+              <Label htmlFor="name" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Full Operator Name</Label>
+              <div className="relative">
+                <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input 
+                   id="name" 
+                   required 
+                   value={name} 
+                   onChange={(e) => setName(e.target.value)} 
+                   placeholder="e.g. Robert Smith" 
+                   className="pl-10 h-12 bg-white/5 border-white/10 focus:border-primary"
+                />
+              </div>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
-              <Input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
+              <Label htmlFor="email" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Identity Email</Label>
+              <div className="relative">
+                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input 
+                   id="email" 
+                   type="email" 
+                   required 
+                   value={email} 
+                   onChange={(e) => setEmail(e.target.value)} 
+                   placeholder="operator@system.com" 
+                   className="pl-10 h-12 bg-white/5 border-white/10 focus:border-primary"
+                />
+              </div>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
-              <Input id="password" type="password" required minLength={4} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" />
+              <Label htmlFor="password" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Secure Access Key</Label>
+              <div className="relative">
+                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input 
+                   id="password" 
+                   type="password" 
+                   required 
+                   value={password} 
+                   onChange={(e) => setPassword(e.target.value)} 
+                   placeholder="••••••••" 
+                   className="pl-10 h-12 bg-white/5 border-white/10 focus:border-primary"
+                />
+              </div>
             </div>
-            <div className="space-y-2">
-              <Label>Account type</Label>
-              <Select value={role} onValueChange={(v) => setRole(v as Role)}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="CUSTOMER">Customer</SelectItem>
-                  <SelectItem value="ADMIN">Admin</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-            <Button type="submit" variant="hero" size="lg" className="w-full" disabled={m.isPending}>
-              {m.isPending ? "Creating account..." : "Create account"}
+            <Button type="submit" variant="hero" size="lg" className="w-full h-12 font-black shadow-glow group mt-4" disabled={m.isPending}>
+              {m.isPending ? "Configuring Identity..." : (
+                 <span className="flex items-center justify-center gap-2">
+                    Commission Account <ShieldCheck className="h-4 w-4 transition-transform group-hover:scale-110" />
+                 </span>
+              )}
             </Button>
           </form>
 
-          <p className="text-center text-sm text-muted-foreground mt-6">
-            Already have an account? <Link to="/login" className="text-primary font-medium hover:underline">Sign in</Link>
-          </p>
+          <div className="mt-8 pt-6 border-t border-white/5 text-center">
+            <p className="text-sm text-muted-foreground">
+              Already in database? <Link to="/login" className="text-primary font-black hover:underline tracking-tight">Access Console</Link>
+            </p>
+          </div>
         </div>
       </div>
     </div>

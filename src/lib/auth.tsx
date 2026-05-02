@@ -5,6 +5,7 @@ interface AuthCtx {
   user: UserDto | null;
   login: (u: UserDto) => void;
   logout: () => void;
+  updateUser: (u: Partial<UserDto>) => void;
   loaded: boolean;
 }
 
@@ -27,12 +28,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     localStorage.setItem(KEY, JSON.stringify(u));
     setUser(u);
   };
+
+  const updateUser = (u: Partial<UserDto>) => {
+    const updated = { ...user!, ...u };
+    localStorage.setItem(KEY, JSON.stringify(updated));
+    setUser(updated);
+  };
+
   const logout = () => {
     localStorage.removeItem(KEY);
     setUser(null);
   };
 
-  return <Ctx.Provider value={{ user, login, logout, loaded }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ user, login, logout, updateUser, loaded }}>{children}</Ctx.Provider>;
 }
 
 export function useAuth() {

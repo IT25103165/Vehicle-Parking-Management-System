@@ -8,9 +8,9 @@ import { vehiclesApi } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter, DialogDescription } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Plus, Car, Trash2 } from "lucide-react";
+import { Plus, Car, Trash2, Hash, Info } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/dashboard/vehicles")({
@@ -37,7 +37,7 @@ function Vehicles() {
   const add = useMutation({
     mutationFn: () => vehiclesApi.add({ plateNumber: plate, type, brand, ownerId: user!.id }),
     onSuccess: () => {
-      toast.success("Vehicle added");
+      toast.success("New vehicle added to your profile!");
       setOpen(false); setPlate(""); setBrand(""); setType("Car");
       qc.invalidateQueries({ queryKey: ["vehicles"] });
     },
@@ -46,74 +46,106 @@ function Vehicles() {
 
   const del = useMutation({
     mutationFn: (id: number) => vehiclesApi.remove(id),
-    onSuccess: () => { toast.success("Vehicle removed"); qc.invalidateQueries({ queryKey: ["vehicles"] }); },
+    onSuccess: () => { toast.success("Vehicle decommissioned successfully"); qc.invalidateQueries({ queryKey: ["vehicles"] }); },
     onError: (e: Error) => toast.error(e.message),
   });
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between flex-wrap gap-3">
+    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+      <div className="flex items-center justify-between flex-wrap gap-4">
         <div>
-          <h1 className="text-3xl font-bold">My Vehicles</h1>
-          <p className="text-muted-foreground">Manage the vehicles you can park.</p>
+          <h1 className="text-3xl font-black text-white tracking-tight">Vehicle Management</h1>
+          <p className="text-muted-foreground mt-1">Register and maintain your fleet for parking access.</p>
         </div>
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild>
-            <Button variant="hero"><Plus className="h-4 w-4" /> Add vehicle</Button>
+            <Button variant="hero" className="shadow-glow px-6 h-11"><Plus className="h-4 w-4 mr-2" /> Register Asset</Button>
           </DialogTrigger>
-          <DialogContent>
-            <DialogHeader><DialogTitle>Add a new vehicle</DialogTitle></DialogHeader>
-            <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); add.mutate(); }}>
-              <div className="space-y-2"><Label>Plate number</Label><Input value={plate} onChange={(e) => setPlate(e.target.value)} required placeholder="ABC-1234" /></div>
-              <div className="space-y-2"><Label>Brand</Label><Input value={brand} onChange={(e) => setBrand(e.target.value)} required placeholder="Toyota" /></div>
-              <div className="space-y-2">
-                <Label>Type</Label>
-                <Select value={type} onValueChange={setType}>
-                  <SelectTrigger><SelectValue /></SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="Car">Car</SelectItem>
-                    <SelectItem value="Bike">Bike</SelectItem>
-                    <SelectItem value="Van">Van</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              <DialogFooter>
-                <Button type="submit" variant="hero" disabled={add.isPending}>{add.isPending ? "Adding..." : "Add vehicle"}</Button>
-              </DialogFooter>
-            </form>
+          <DialogContent className="glass-card border-white/10 p-0 overflow-hidden shadow-2xl sm:max-w-[425px]">
+            <div className="h-1.5 w-full gradient-primary" />
+            <div className="p-8 space-y-6">
+              <DialogHeader>
+                <DialogTitle className="text-2xl font-black text-white tracking-tight">Add New Vehicle</DialogTitle>
+                <DialogDescription className="text-muted-foreground">Enter your vehicle specifications to enable parking services.</DialogDescription>
+              </DialogHeader>
+              <form className="space-y-5 pt-2" onSubmit={(e) => { e.preventDefault(); add.mutate(); }}>
+                <div className="space-y-2">
+                  <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Plate Number</Label>
+                  <div className="relative">
+                    <Hash className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Input value={plate} onChange={(e) => setPlate(e.target.value)} required placeholder="ABC-1234" className="pl-10 h-11 bg-white/5 border-white/10 uppercase font-black" />
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Manufacturer / Brand</Label>
+                  <div className="relative">
+                    <Info className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Input value={brand} onChange={(e) => setBrand(e.target.value)} required placeholder="e.g. Toyota" className="pl-10 h-11 bg-white/5 border-white/10" />
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Vehicle Classification</Label>
+                  <Select value={type} onValueChange={setType}>
+                    <SelectTrigger className="h-11 bg-white/5 border-white/10 text-white font-medium">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent className="bg-background/95 backdrop-blur-xl border-white/10">
+                      <SelectItem value="Car">Automobile (Car)</SelectItem>
+                      <SelectItem value="Bike">Motorcycle (Bike)</SelectItem>
+                      <SelectItem value="Van">Utility Van</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <DialogFooter className="pt-4">
+                  <Button type="submit" variant="hero" className="w-full h-11 font-black shadow-glow" disabled={add.isPending}>
+                    {add.isPending ? "Processing..." : "Confirm Registration"}
+                  </Button>
+                </DialogFooter>
+              </form>
+            </div>
           </DialogContent>
         </Dialog>
       </div>
 
       {isLoading ? (
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {[0, 1, 2].map((i) => <div key={i} className="glass-card p-6 h-36 animate-pulse" />)}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {[0, 1, 2].map((i) => <div key={i} className="glass-card p-6 h-40 animate-pulse border-white/5 bg-white/5" />)}
         </div>
       ) : data && data.length > 0 ? (
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {data.map((v) => (
-            <div key={v.id} className="glass-card p-5 group hover:-translate-y-1 transition-transform">
-              <div className="flex items-start justify-between">
-                <div className="h-11 w-11 rounded-xl gradient-primary flex items-center justify-center shadow-glow">
-                  <Car className="h-5 w-5 text-primary-foreground" />
-                </div>
+            <div key={v.id} className="glass-card p-6 group hover:-translate-y-2 hover:shadow-glow transition-all duration-300 border-white/10 relative overflow-hidden">
+              <div className="absolute top-0 right-0 p-3">
                 <button
-                  onClick={() => { if (confirm("Remove this vehicle?")) del.mutate(v.id); }}
-                  className="opacity-0 group-hover:opacity-100 transition-opacity p-2 rounded-lg hover:bg-destructive/10 text-destructive"
+                  onClick={() => { if (confirm("Remove this vehicle from your profile?")) del.mutate(v.id); }}
+                  className="opacity-0 group-hover:opacity-100 transition-opacity p-2 rounded-lg hover:bg-destructive/20 text-destructive/70 hover:text-destructive"
                 ><Trash2 className="h-4 w-4" /></button>
               </div>
-              <div className="mt-4">
-                <div className="text-xl font-bold tracking-wide">{v.plateNumber}</div>
-                <div className="text-sm text-muted-foreground mt-0.5">{v.brand} • {v.type}</div>
+              <div className="flex items-center gap-4">
+                <div className="h-14 w-14 rounded-2xl gradient-primary flex items-center justify-center shadow-glow border border-white/20 shrink-0">
+                  <Car className="h-7 w-7 text-white" />
+                </div>
+                <div>
+                  <div className="text-2xl font-black tracking-tight text-white uppercase">{v.plateNumber}</div>
+                  <div className="flex items-center gap-2 mt-1">
+                    <span className="text-sm font-bold text-muted-foreground">{v.brand}</span>
+                    <span className="h-1 w-1 rounded-full bg-muted-foreground/30" />
+                    <span className="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-black uppercase tracking-widest">{v.type}</span>
+                  </div>
+                </div>
               </div>
             </div>
           ))}
         </div>
       ) : (
-        <div className="glass-card p-12 text-center">
-          <Car className="h-12 w-12 mx-auto text-muted-foreground/40" />
-          <h3 className="font-semibold mt-4">No vehicles yet</h3>
-          <p className="text-sm text-muted-foreground mt-1">Add your first vehicle to start parking.</p>
+        <div className="glass-card p-20 text-center border-white/5 bg-white/5">
+          <div className="relative inline-block">
+            <Car className="h-20 w-20 mx-auto text-muted-foreground/10" />
+            <Plus className="h-8 w-8 absolute bottom-0 right-0 text-primary/30" />
+          </div>
+          <h3 className="font-black text-xl text-white/40 mt-6 tracking-tight uppercase">No assets identified</h3>
+          <p className="text-sm text-muted-foreground mt-2 max-w-xs mx-auto">Initialize your profile by registering your first vehicle asset.</p>
+          <Button variant="outline" onClick={() => setOpen(true)} className="mt-8 border-white/10 text-white/50 hover:text-white hover:border-white/20">Add Vehicle Now</Button>
         </div>
       )}
     </div>

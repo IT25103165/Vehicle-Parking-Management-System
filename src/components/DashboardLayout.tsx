@@ -76,7 +76,7 @@ export function DashboardLayout({ children, role }: { children: ReactNode; role:
                   "flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all",
                   active
                     ? "gradient-primary text-primary-foreground shadow-glow"
-                    : "text-foreground/70 hover:bg-white/60 dark:hover:bg-white/5 hover:text-foreground",
+                    : "text-foreground/70 hover:bg-white/10 hover:text-foreground",
                 )}
               >
                 <it.icon className="h-4 w-4" />
