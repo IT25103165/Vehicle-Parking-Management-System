@@ -12,6 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DashboardIndexRouteImport } from './routes/dashboard.index'
+import { Route as DashboardVehiclesRouteImport } from './routes/dashboard.vehicles'
+import { Route as DashboardParkRouteImport } from './routes/dashboard.park'
+import { Route as DashboardHistoryRouteImport } from './routes/dashboard.history'
+import { Route as DashboardFeedbackRouteImport } from './routes/dashboard.feedback'
 
 const RegisterRoute = RegisterRouteImport.update({
   id: '/register',
@@ -28,35 +33,105 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DashboardIndexRoute = DashboardIndexRouteImport.update({
+  id: '/dashboard/',
+  path: '/dashboard/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardVehiclesRoute = DashboardVehiclesRouteImport.update({
+  id: '/dashboard/vehicles',
+  path: '/dashboard/vehicles',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardParkRoute = DashboardParkRouteImport.update({
+  id: '/dashboard/park',
+  path: '/dashboard/park',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardHistoryRoute = DashboardHistoryRouteImport.update({
+  id: '/dashboard/history',
+  path: '/dashboard/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardFeedbackRoute = DashboardFeedbackRouteImport.update({
+  id: '/dashboard/feedback',
+  path: '/dashboard/feedback',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/dashboard/feedback': typeof DashboardFeedbackRoute
+  '/dashboard/history': typeof DashboardHistoryRoute
+  '/dashboard/park': typeof DashboardParkRoute
+  '/dashboard/vehicles': typeof DashboardVehiclesRoute
+  '/dashboard/': typeof DashboardIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/dashboard/feedback': typeof DashboardFeedbackRoute
+  '/dashboard/history': typeof DashboardHistoryRoute
+  '/dashboard/park': typeof DashboardParkRoute
+  '/dashboard/vehicles': typeof DashboardVehiclesRoute
+  '/dashboard': typeof DashboardIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/dashboard/feedback': typeof DashboardFeedbackRoute
+  '/dashboard/history': typeof DashboardHistoryRoute
+  '/dashboard/park': typeof DashboardParkRoute
+  '/dashboard/vehicles': typeof DashboardVehiclesRoute
+  '/dashboard/': typeof DashboardIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/login' | '/register'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/register'
+    | '/dashboard/feedback'
+    | '/dashboard/history'
+    | '/dashboard/park'
+    | '/dashboard/vehicles'
+    | '/dashboard/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/login' | '/register'
-  id: '__root__' | '/' | '/login' | '/register'
+  to:
+    | '/'
+    | '/login'
+    | '/register'
+    | '/dashboard/feedback'
+    | '/dashboard/history'
+    | '/dashboard/park'
+    | '/dashboard/vehicles'
+    | '/dashboard'
+  id:
+    | '__root__'
+    | '/'
+    | '/login'
+    | '/register'
+    | '/dashboard/feedback'
+    | '/dashboard/history'
+    | '/dashboard/park'
+    | '/dashboard/vehicles'
+    | '/dashboard/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   LoginRoute: typeof LoginRoute
   RegisterRoute: typeof RegisterRoute
+  DashboardFeedbackRoute: typeof DashboardFeedbackRoute
+  DashboardHistoryRoute: typeof DashboardHistoryRoute
+  DashboardParkRoute: typeof DashboardParkRoute
+  DashboardVehiclesRoute: typeof DashboardVehiclesRoute
+  DashboardIndexRoute: typeof DashboardIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +157,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dashboard/': {
+      id: '/dashboard/'
+      path: '/dashboard'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof DashboardIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/vehicles': {
+      id: '/dashboard/vehicles'
+      path: '/dashboard/vehicles'
+      fullPath: '/dashboard/vehicles'
+      preLoaderRoute: typeof DashboardVehiclesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/park': {
+      id: '/dashboard/park'
+      path: '/dashboard/park'
+      fullPath: '/dashboard/park'
+      preLoaderRoute: typeof DashboardParkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/history': {
+      id: '/dashboard/history'
+      path: '/dashboard/history'
+      fullPath: '/dashboard/history'
+      preLoaderRoute: typeof DashboardHistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/feedback': {
+      id: '/dashboard/feedback'
+      path: '/dashboard/feedback'
+      fullPath: '/dashboard/feedback'
+      preLoaderRoute: typeof DashboardFeedbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +199,11 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   LoginRoute: LoginRoute,
   RegisterRoute: RegisterRoute,
+  DashboardFeedbackRoute: DashboardFeedbackRoute,
+  DashboardHistoryRoute: DashboardHistoryRoute,
+  DashboardParkRoute: DashboardParkRoute,
+  DashboardVehiclesRoute: DashboardVehiclesRoute,
+  DashboardIndexRoute: DashboardIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
