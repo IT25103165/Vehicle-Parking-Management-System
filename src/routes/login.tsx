@@ -56,39 +56,39 @@ function LoginPage() {
               <Label htmlFor="email" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Identity Email</Label>
               <div className="relative">
                 <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input 
-                   id="email" 
-                   type="email" 
-                   required 
-                   value={email} 
-                   onChange={(e) => setEmail(e.target.value)} 
-                   placeholder="operator@system.com" 
-                   className="pl-10 h-12 bg-white/5 border-white/10 focus:border-primary"
+                <Input
+                  id="email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="operator@system.com"
+                  className="pl-10 h-12 bg-white/5 border-white/10 focus:border-primary"
                 />
               </div>
             </div>
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                 <Label htmlFor="password" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Access Key</Label>
+                <Label htmlFor="password" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Access Key</Label>
               </div>
               <div className="relative">
                 <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input 
-                   id="password" 
-                   type="password" 
-                   required 
-                   value={password} 
-                   onChange={(e) => setPassword(e.target.value)} 
-                   placeholder="••••••••" 
-                   className="pl-10 h-12 bg-white/5 border-white/10 focus:border-primary"
+                <Input
+                  id="password"
+                  type="password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  className="pl-10 h-12 bg-white/5 border-white/10 focus:border-primary"
                 />
               </div>
             </div>
             <Button type="submit" variant="hero" size="lg" className="w-full h-12 font-black shadow-glow group" disabled={m.isPending}>
               {m.isPending ? "Authenticating..." : (
-                 <span className="flex items-center justify-center gap-2">
-                    Initialize Session <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                 </span>
+                <span className="flex items-center justify-center gap-2">
+                  Initialize Session <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </span>
               )}
             </Button>
           </form>

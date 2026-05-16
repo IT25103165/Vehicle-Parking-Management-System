@@ -65,8 +65,8 @@ export const vehiclesApi = {
   forUser: (id: number) => api.get<VehicleDto[]>(`/vehicles/user/${id}`),
   /** Read: Get all vehicles (Admin) */
   all: () => api.get<VehicleDto[]>("/vehicles"),
-  /** Update: Edit vehicle brand/type → updates vehicles.txt */
-  update: (id: number, b: { brand: string; type: string }) => api.put<VehicleDto>(`/vehicles/${id}`, b),
+  /** Update: Edit vehicle info → updates vehicles.txt */
+  update: (id: number, b: { plateNumber?: string; brand?: string; type?: string }) => api.put<VehicleDto>(`/vehicles/${id}`, b),
   /** Delete: Remove vehicle → deletes from vehicles.txt */
   remove: (id: number) => api.del<{ message: string }>(`/vehicles/${id}`),
 };
